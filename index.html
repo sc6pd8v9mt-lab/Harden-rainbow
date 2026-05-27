@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>James Harden · Rainbow Checklist</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.5/babel.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0d0d0d; color: #f5f5f5; font-family: Arial Narrow, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect } = React;
+const KEY = "harden_rainbow_v1";
+
+const SECTIONS = [
+  {
+    label: "🏀 HOBBY / ALGEMEEN", color: "#e8a020",
+    cards: [
+      { name: "Holo", print: "∞" }, { name: "Blue Velocity", print: "∞" },
+      { name: "Checkerboard", print: "∞" }, { name: "Green Shock", print: "∞" },
+      { name: "Hyper Green", print: "∞" }, { name: "Hyper Pink", print: "∞" },
+      { name: "Jazz", print: "∞" }, { name: "Photon (SP)", print: "∞" },
+      { name: "Purple", print: "∞" }, { name: "Purple Shock", print: "∞" },
+      { name: "Red International", print: "∞" }, { name: "White Sparkle", print: "∞" },
+      { name: "Red Velocity", print: "/299" },
+      { name: "Aqua", print: "/249" }, { name: "Blue Seismic", print: "/249" },
+      { name: "Premium Box Set", print: "/249" }, { name: "Orange", print: "/199" },
+      { name: "Lime Green", print: "/149" }, { name: "Red Seismic", print: "/130" },
+      { name: "Copper Glitter", print: "/99" }, { name: "Hyper Orange", print: "/99" },
+      { name: "Red", print: "/99" }, { name: "Red & Gold International", print: "/99" },
+      { name: "Pink Velocity", print: "/79" }, { name: "Green Glitter", print: "/77" },
+      { name: "Red Glitter", print: "/75" }, { name: "Green International", print: "/65" },
+      { name: "Blue", print: "/49" }, { name: "Green Velocity", print: "/49" },
+      { name: "Black Velocity", print: "/39" }, { name: "Pink", print: "/25" },
+      { name: "Purple Stars FOTL", print: "/17" }, { name: "Blue Glitter", print: "/15" },
+      { name: "Gold", print: "/10" }, { name: "Gold International", print: "/10" },
+      { name: "Lucky Envelopes", print: "/8" }, { name: "Green", print: "/5" },
+      { name: "Black", print: "1/1" }, { name: "Gold Vinyl", print: "1/1" },
+    ],
+  },
+  {
+    label: "⚡ FAST BREAK", color: "#4fc3f7",
+    cards: [
+      { name: "Fast Break Holo", print: "∞" },
+      { name: "Fast Break Purple", print: "/99" }, { name: "Fast Break Red", print: "/75" },
+      { name: "Fast Break Blue", print: "/49" }, { name: "Fast Break Pink", print: "/25" },
+      { name: "Fast Break Gold", print: "/10" }, { name: "Fast Break Red & Yellow", print: "/7" },
+      { name: "Fast Break Neon Green", print: "/5" }, { name: "Fast Break Black ⭐", print: "1/1" },
+    ],
+  },
+  {
+    label: "♦️ CHOICE", color: "#ce93d8",
+    cards: [
+      { name: "Choice Dragon", print: "∞" }, { name: "Choice Red & Green", print: "∞" },
+      { name: "Choice Red", print: "/88" }, { name: "Choice Blue Mojo", print: "/24" },
+      { name: "Choice Black Gold", print: "/8" }, { name: "Choice Nebula", print: "1/1" },
+    ],
+  },
+];
+
+const DEFAULT = { "1-8": true };
+
+function rc(p) {
+  if (p === "1/1") return "#ffd700";
+  if (["/5","/7"].includes(p)) return "#ef5350";
+  if (["/8","/10","/15","/17"].includes(p)) return "#ff9800";
+  if (["/24","/25","/39"].includes(p)) return "#ab47bc";
+  if (p === "/49") return "#42a5f5";
+  if (["/65","/75","/77","/79"].includes(p)) return "#ec407a";
+  if (["/88","/99"].includes(p)) return "#66bb6a";
+  if (["/130","/149","/199"].includes(p)) return "#26c6da";
+  if (["/249","/299"].includes(p)) return "#78909c";
+  return "#90a4ae";
+}
+
+function App() {
+  const [owned, setOwned] = useState(() => {
+    try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : DEFAULT; } catch { return DEFAULT; }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem(KEY, JSON.stringify(owned)); } catch {}
+  }, [owned]);
+
+  const toggle = (si, ci) => setOwned(p => ({ ...p, [`${si}-${ci}`]: !p[`${si}-${ci}`] }));
+  const reset = () => { if(confirm("Alles resetten?")) setOwned(DEFAULT); };
+
+  const total = SECTIONS.flatMap(s => s.cards).length;
+  const count = Object.values(owned).filter(Boolean).length;
+  const pct = Math.round((count / total) * 100);
+
+  return (
+    <div style={{ minHeight:"100vh", background:"#0d0d0d", padding:16, maxWidth:480, margin:"0 auto" }}>
+      <div style={{ textAlign:"center", marginBottom:20 }}>
+        <div style={{ fontSize:11, letterSpacing:4, color:"#888", textTransform:"uppercase", marginBottom:4 }}>2023-24 Donruss Optic · #174</div>
+        <div style={{ fontSize:30, fontWeight:800, letterSpacing:2, textTransform:"uppercase", background:"linear-gradient(90deg,#e8a020,#f5f5f5,#4fc3f7)", WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", lineHeight:1.1 }}>James Harden</div>
+        <div style={{ fontSize:13, letterSpacing:3, color:"#aaa", textTransform:"uppercase", marginTop:2 }}>Rainbow Checklist</div>
+        <div style={{ marginTop:16, background:"#1e1e1e", borderRadius:20, height:10, overflow:"hidden", border:"1px solid #333" }}>
+          <div style={{ height:"100%", width:`${pct}%`, background:"linear-gradient(90deg,#4fc3f7,#e8a020,#ffd700)", borderRadius:20, transition:"width 0.4s" }} />
+        </div>
+        <div style={{ fontSize:12, color:"#888", marginTop:6 }}>{count} / {total} verzameld · {pct}%</div>
+      </div>
+
+      {SECTIONS.map((sec, si) => {
+        const sc = sec.cards.filter((_,ci) => owned[`${si}-${ci}`]).length;
+        return (
+          <div key={si} style={{ marginBottom:20 }}>
+            <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:8, borderBottom:`2px solid ${sec.color}`, paddingBottom:6 }}>
+              <span style={{ fontSize:14, fontWeight:700, letterSpacing:2, color:sec.color }}>{sec.label}</span>
+              <span style={{ fontSize:12, color:"#666" }}>{sc}/{sec.cards.length}</span>
+            </div>
+            <div style={{ display:"flex", flexDirection:"column", gap:6 }}>
+              {sec.cards.map((card, ci) => {
+                const isO = !!owned[`${si}-${ci}`];
+                return (
+                  <div key={ci} onClick={() => toggle(si,ci)} style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"10px 14px", borderRadius:8, background:isO?"#1a2a1a":"#161616", border:isO?`1px solid ${sec.color}55`:"1px solid #252525", cursor:"pointer", transition:"all 0.15s" }}>
+                    <div style={{ display:"flex", alignItems:"center", gap:10 }}>
+                      <div style={{ width:20, height:20, borderRadius:4, flexShrink:0, border:`2px solid ${isO?sec.color:"#444"}`, background:isO?sec.color:"transparent", display:"flex", alignItems:"center", justifyContent:"center", fontSize:12, color:"#0d0d0d", fontWeight:"bold" }}>
+                        {isO?"✓":""}
+                      </div>
+                      <span style={{ fontSize:15, fontWeight:card.print==="1/1"?700:400, color:isO?"#f5f5f5":"#bbb" }}>{card.name}</span>
+                    </div>
+                    <span style={{ fontSize:13, fontWeight:700, fontFamily:"monospace", color:rc(card.print) }}>{card.print}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })}
+
+      <button onClick={reset} style={{ display:"block", margin:"20px auto 0", background:"transparent", border:"1px solid #333", color:"#666", fontSize:12, letterSpacing:2, textTransform:"uppercase", padding:"8px 20px", borderRadius:6, cursor:"pointer" }}>↺ Reset alles</button>
+      <div style={{ textAlign:"center", fontSize:11, color:"#333", marginTop:12, letterSpacing:2 }}>TIK OP EEN KAART OM AAN TE VINKEN</div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
